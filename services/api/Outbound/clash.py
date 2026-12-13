@@ -4,7 +4,7 @@ import os
 import aiohttp
 
 GROWLINK_INTERNAL_API_URL = (
-    "http://growlink-api:8766/internal/clash/display"
+    "http://growlink-bot:8766/internal/clash/display"
 )
 
 INTERNAL_API_TOKEN = os.getenv(
