@@ -33,10 +33,10 @@ class ClashInformationButton(discord.ui.Button):
                 user_id=interaction.user.id,
             )
 
-            await interaction.followup.send(
-                "Clash Information has been displayed in this channel.",
-                ephemeral=True,
-            )
+            # await interaction.followup.send(
+            #     "Clash Information has been displayed in this channel.",
+            #     ephemeral=True,
+            # )
 
         except Exception as error:
             await interaction.followup.send(
