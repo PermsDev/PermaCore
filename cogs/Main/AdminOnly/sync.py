@@ -10,7 +10,7 @@ class Sync(commands.Cog):
         self.bot = bot
 
     @commands.group(
-        name="sync",
+        name="syncs",
         invoke_without_command=True
     )
     async def sync(

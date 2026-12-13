@@ -1,7 +1,8 @@
+
 import discord
 
 from database.core.emoji_manager import get_emoji
-from views.guild.league.guide.clash_guide import ClashGuideView
+from services.api.Outbound.clash import display_clash
 
 
 class ClashGuideButton(discord.ui.Button):
@@ -11,12 +12,34 @@ class ClashGuideButton(discord.ui.Button):
             label="Clash Guide",
             emoji=get_emoji("guide"),
             style=discord.ButtonStyle.secondary,
-            custom_id="league:clash_guide"
+            custom_id="league:clash_guide",
         )
 
     async def callback(self, interaction: discord.Interaction):
+        if interaction.guild_id is None or interaction.channel_id is None:
+            await interaction.response.send_message(
+                "This button can only be used inside a server channel.",
+                ephemeral=True,
+            )
+            return
 
-        await interaction.response.send_message(
-            view=ClashGuideView(),
-            ephemeral=True
-        )
+        await interaction.response.defer(ephemeral=True)
+
+        try:
+            await display_clash(
+                action="guide",
+                guild_id=interaction.guild_id,
+                channel_id=interaction.channel_id,
+                user_id=interaction.user.id,
+            )
+
+            await interaction.followup.send(
+                "Clash Guide has been displayed in this channel.",
+                ephemeral=True,
+            )
+
+        except Exception as error:
+            await interaction.followup.send(
+                f"Failed to display Clash Guide: `{error}`",
+                ephemeral=True,
+            )
